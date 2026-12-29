@@ -22,6 +22,15 @@ app.use(cors());
 app.use(express.json());
 app.use('/api/courses', router);
 app.use('/api/users', userRouter)
+app.get('/', (req, res) => {
+  res.json({
+    name: 'Courses API',
+    status: 'ok',
+    docs: 'https://github.com/Ahmed-Elsaftawy/node-js-courses-project#readme',
+    endpoints: '/api/courses and /api/users'
+  });
+});
+
 
 
 app.all('{/*path}', (req, res, next) => {
